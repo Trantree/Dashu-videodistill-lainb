@@ -1,12 +1,14 @@
-# Dashu-videodistill-lainb · 大树视频分析研使
+# Dashu-videodistill-lainb · 大树析研士 · 视频分析
 
 开源的视频蒸馏（Video Distill）工具链与方法论库：把一条视频拆成**可复用的结构化知识**——音频、关键帧、章节结构、开场类型、论证方式、互动埋点、文案骨架。
+
+> **安装**：把 [INSTALL.md](INSTALL.md) 里的「安装 Prompt」整段复制给 AI Agent，自动装好并自检；也可按其中的手工步骤安装。
 
 ## 能做什么
 
 | 能力 | 入口脚本 | 说明 |
 |---|---|---|
-| 一键蒸馏 | `skills/ora-dashuharness-distill/scripts/distill.py` | 全流程编排：预检 → 抽音频 → 抽帧 → 结构分析 → 骨架生成 → 蒸馏报告 |
+| 一键蒸馏 | `skills/dashu-videodistill-core/scripts/distill.py` | 全流程编排：预检 → 抽音频 → 抽帧 → 结构分析 → 骨架生成 → 蒸馏报告 |
 | 音频提取 | `extract_audio.py` | ffmpeg 提取 MP3 |
 | 关键帧抽取 | `extract_frames.py` | 间隔抽帧 + 抽帧铁律（间隔 ≥2s，禁止逐帧） |
 | 结构分析 | `analyze_structure.py` | 章节 / 开场类型 / 论证结构 / 互动埋点 / 数字锚 |
@@ -17,7 +19,7 @@
 
 ```bash
 # 依赖：Python 3.10+、ffmpeg（需在 PATH）
-python skills/ora-dashuharness-distill/scripts/distill.py \
+python skills/dashu-videodistill-core/scripts/distill.py \
     --input video.mp4 --transcript transcript.txt --output-dir 蒸馏输出/
 ```
 
@@ -57,9 +59,9 @@ python gen_skeleton.py --structure structure_analysis.json --transcript transcri
 
 ```
 skills/
-├── ora-dashuharness-distill/   # 视频蒸馏总控（核心脚本链）
-├── dsa-distill-hub/            # 条线索引
-└── dsa-distill-*/              # 17 个方法论 L4 技能
+├── dashu-videodistill-core/   # 视频蒸馏总控（核心脚本链）
+├── dashu-distill-hub/            # 条线索引
+└── dashu-distill-*/              # 17 个方法论 L4 技能
 ```
 
 ## License
