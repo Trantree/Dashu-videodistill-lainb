@@ -1,0 +1,25 @@
+# 运行产物
+蒸馏输出/
+原片/
+音频/
+抽帧/
+frames/
+*.mp4
+*.mp3
+*.flv
+*.m4a
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 凭据（自备，不入库）
+credentials/
+*.pw.txt
+.env
+
+# 本地数据
+aweme_detail.json
+transcript.txt
+!skills/**/transcript.txt

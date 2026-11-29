@@ -1,0 +1,67 @@
+# Dashu-videodistill-lainb · 大树视频分析研使
+
+开源的视频蒸馏（Video Distill）工具链与方法论库：把一条视频拆成**可复用的结构化知识**——音频、关键帧、章节结构、开场类型、论证方式、互动埋点、文案骨架。
+
+## 能做什么
+
+| 能力 | 入口脚本 | 说明 |
+|---|---|---|
+| 一键蒸馏 | `skills/ora-dashuharness-distill/scripts/distill.py` | 全流程编排：预检 → 抽音频 → 抽帧 → 结构分析 → 骨架生成 → 蒸馏报告 |
+| 音频提取 | `extract_audio.py` | ffmpeg 提取 MP3 |
+| 关键帧抽取 | `extract_frames.py` | 间隔抽帧 + 抽帧铁律（间隔 ≥2s，禁止逐帧） |
+| 结构分析 | `analyze_structure.py` | 章节 / 开场类型 / 论证结构 / 互动埋点 / 数字锚 |
+| 文案骨架 | `gen_skeleton.py` | 从结构分析生成可复用模板 |
+| 视频转纪要 | `social_video_to_minutes.py` | 本地音视频 → 飞书妙记（lark-cli） |
+
+## 快速开始
+
+```bash
+# 依赖：Python 3.10+、ffmpeg（需在 PATH）
+python skills/ora-dashuharness-distill/scripts/distill.py \
+    --input video.mp4 --transcript transcript.txt --output-dir 蒸馏输出/
+```
+
+无转写文本时只做视听分析：`--input video.mp4 --output-dir 蒸馏输出/`
+
+深度档位：`--depth quick|standard|deep`（抽帧间隔 10s / 5s / 2s）
+
+单步使用：
+
+```bash
+python extract_audio.py --input video.mp4 --output audio.mp3
+python extract_frames.py --input video.mp4 --output-dir frames/ --interval 5
+python analyze_structure.py --transcript transcript.txt --output structure_analysis.json
+python gen_skeleton.py --structure structure_analysis.json --transcript transcript.txt --output 文案骨架.md
+```
+
+## 方法论技能库
+
+`skills/` 下含 18 个蒸馏方法论技能（SKILL.md + 可执行脚本）：
+
+- **cliptips** 剪辑技巧蒸馏 · **copy** 文案结构分析 · **knowledge** 知识点拆解
+- **intel** 综合情报 · **oral** 口播稿生产与校验 · **visual** 视听分析
+- **produce / replicate** 复刻产出 · **reverseanalysis** 商业反面分析
+- **screen** 素材筛选派活 · **tools** 工具资源拆解 · **verify** 落地核验
+- **visualspec** 视觉规格基线 · **visualization** 数据可视化 · **routingskill** 多技能路由
+- **hub** 条线索引 · **action** 蒸馏后行动闭环
+
+每个技能目录自带 README 与自查清单，可直接作为 AI Agent 的技能包使用。
+
+## 抽帧铁律
+
+1. 最起码以 4–5 秒为一个界限抽帧，禁止逐帧或 1 秒多帧
+2. 默认间隔 5 秒；精细化分析可加密到 2–3 秒，**不得低于 2 秒**（代码层强制拦截）
+3. 文案变化快多抽、没变化少抽；长视频先 10s 粗抽定位章节再加密
+
+## 目录结构
+
+```
+skills/
+├── ora-dashuharness-distill/   # 视频蒸馏总控（核心脚本链）
+├── dsa-distill-hub/            # 条线索引
+└── dsa-distill-*/              # 17 个方法论 L4 技能
+```
+
+## License
+
+MIT
