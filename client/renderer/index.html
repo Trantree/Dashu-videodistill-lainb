@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+<title>大树析研士 · 视频分析</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">析</span>
+    <div>
+      <h1>大树析研士 · 视频分析</h1>
+      <p class="sub">视频蒸馏 · 文案生成 · 竖屏出片</p>
+    </div>
+  </div>
+  <div class="env" id="envBox"><span class="dot" id="envDot"></span><span id="envText">检测环境中…</span></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="distill">视频蒸馏</button>
+  <button class="tab" data-tab="copy">文案生成</button>
+  <button class="tab" data-tab="ip">人设档案</button>
+  <button class="tab" data-tab="render">竖屏出片</button>
+</nav>
+
+<main>
+  <!-- 视频蒸馏 -->
+  <section class="panel active" id="tab-distill">
+    <div class="grid">
+      <div class="card">
+        <h2>1 · 选择素材</h2>
+        <label>视频文件</label>
+        <div class="row"><input id="dInput" readonly placeholder="未选择" /><button class="btn" id="dPick">选择视频</button></div>
+        <label>转写文本（可选，txt）</label>
+        <div class="row"><input id="dTranscript" readonly placeholder="未选择" /><button class="btn" id="dPickT">选择文本</button></div>
+        <label>输出目录</label>
+        <div class="row"><input id="dOut" readonly placeholder="未选择" /><button class="btn" id="dPickD">选择目录</button></div>
+        <label>蒸馏深度</label>
+        <select id="dDepth">
+          <option value="quick">quick · 快（10s/帧，最多 20 帧）</option>
+          <option value="standard" selected>standard · 标准（5s/帧，最多 60 帧）</option>
+          <option value="deep">deep · 深（2s/帧，最多 120 帧）</option>
+        </select>
+        <button class="btn primary big" id="dRun">开始蒸馏</button>
+      </div>
+      <div class="card">
+        <h2>2 · 运行日志</h2>
+        <pre id="dLog" class="log">等待开始…</pre>
+        <h2>3 · 产物清单</h2>
+        <div id="dFiles" class="files">（暂无）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 文案生成 -->
+  <section class="panel" id="tab-copy">
+    <div class="grid">
+      <div class="card">
+        <h2>选题与体裁</h2>
+        <label>主题</label>
+        <input id="cTopic" placeholder="例如：高一选科怎么定" />
+        <label>体裁</label>
+        <select id="cMode">
+          <option value="moments">朋友圈文案</option>
+          <option value="oral">口播稿</option>
+          <option value="article">公众号小文案</option>
+        </select>
+        <label>人设</label>
+        <select id="cProfile">
+          <option value="dashulaoshi">大树老师（专业克制）</option>
+          <option value="yunlaoshi">云老师（亲和陪伴）</option>
+        </select>
+        <div class="row2">
+          <div><label>条数</label><input id="cCount" type="number" value="3" min="1" max="10" /></div>
+          <div><label>口播秒数</label><input id="cDur" type="number" value="60" min="15" max="300" /></div>
+        </div>
+        <label>附加要求（可选）</label>
+        <input id="cExtra" placeholder="例如：面向家长，语气更缓和" />
+        <button class="btn primary big" id="cRun">生成文案</button>
+      </div>
+      <div class="card">
+        <h2>生成结果</h2>
+        <div id="cOut" class="out">（尚未生成）</div>
+        <div class="row">
+          <button class="btn" id="cSave">导出为 txt</button>
+          <button class="btn" id="cToRender">送到出片</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 人设档案 -->
+  <section class="panel" id="tab-ip">
+    <div class="grid">
+      <div class="card">
+        <h2>随包人设档案</h2>
+        <div id="ipList" class="files">加载中…</div>
+      </div>
+      <div class="card">
+        <h2>档案内容</h2>
+        <pre id="ipText" class="log">（左侧点击查看）</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 竖屏出片 -->
+  <section class="panel" id="tab-render">
+    <div class="grid">
+      <div class="card">
+        <h2>画面内容</h2>
+        <label>主标题</label>
+        <input id="rTitle" value="大树析研士 · 视频分析" />
+        <label>正文</label>
+        <textarea id="rBody" rows="6" placeholder="逐行正文，将自动换行排版"></textarea>
+        <label>页脚署名</label>
+        <input id="rFooter" value="大树析研士 · 视频分析" />
+        <label>配图（可选）</label>
+        <div class="row"><input id="rImage" readonly placeholder="未选择" /><button class="btn" id="rPickImg">选择图片</button></div>
+        <label>时长（秒）</label>
+        <input id="rSeconds" type="number" value="6" min="2" max="60" />
+        <label>输出目录</label>
+        <div class="row"><input id="rOut" readonly placeholder="未选择" /><button class="btn" id="rPickOut">选择目录</button></div>
+        <button class="btn primary big" id="rRun">生成竖屏视频</button>
+      </div>
+      <div class="card">
+        <h2>产物</h2>
+        <pre id="rLog" class="log">等待开始…</pre>
+        <div class="row">
+          <button class="btn" id="rOpen">打开输出目录</button>
+          <button class="btn" id="rOpenMp4">播放视频</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="statusbar"><span id="status">就绪</span></footer>
+<script src="app.js"></script>
+</body>
+</html>

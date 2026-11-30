@@ -19,6 +19,14 @@ credentials/
 *.pw.txt
 .env
 
+# Electron 客户端
+client/node_modules/
+client/release/
+client/dist/
+client/out/
+npm-debug.log*
+yarn-error.log*
+
 # 本地数据
 aweme_detail.json
 transcript.txt

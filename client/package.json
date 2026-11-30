@@ -1,0 +1,48 @@
+{
+  "name": "dashu-xiyanshi-client",
+  "productName": "大树析研士-视频分析",
+  "version": "0.1.0",
+  "description": "大树析研士·视频分析 —— 视频蒸馏 + 文案生成 + 竖屏出片 桌面客户端",
+  "main": "main.js",
+  "author": "Dashu",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64 --publish never",
+    "dist:portable": "electron-builder --win --x64 --publish never || powershell -ExecutionPolicy Bypass -File scripts/make_portable.ps1"
+  },
+  "devDependencies": {
+    "electron": "33.3.1",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.dashu.xiyanshi.client",
+    "productName": "大树析研士-视频分析",
+    "directories": { "output": "release" },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "backend/**/*",
+      "client_resources/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      { "from": "client_resources", "to": "client_resources" }
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "大树析研士-视频分析"
+    }
+  }
+}
