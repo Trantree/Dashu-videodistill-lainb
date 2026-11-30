@@ -15,7 +15,8 @@ document.querySelectorAll('.tab').forEach((btn) => {
 (async function envCheck() {
   const r = await window.dashu.envCheck();
   const dot = $('envDot'), txt = $('envText');
-  if (!r || !r.ok) { dot.className = 'dot bad'; txt.textContent = '后端不可用：' + (r && r.error ? r.error : '未知'); return; }
+  const payloadOk = !!(r && (r.ok === true || r.rc === 0));
+  if (!payloadOk) { dot.className = 'dot bad'; txt.textContent = '后端不可用：' + (r && r.error ? r.error : '未知'); return; }
   const ok = r.python_ok && r.ffmpeg_ok && r.pillow_ok && r.scripts_ok;
   dot.className = 'dot ' + (ok ? 'ok' : 'bad');
   txt.textContent = `Python ${r.python} · ffmpeg ${r.ffmpeg_ok ? '已就绪' : '缺失'} · Pillow ${r.pillow_ok ? r.pillow : '缺失'} · 技能脚本 ${r.scripts_ok ? '已就绪' : '缺失'}`;

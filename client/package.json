@@ -1,7 +1,7 @@
 {
   "name": "dashu-xiyanshi-client",
   "productName": "大树析研士-视频分析",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "大树析研士·视频分析 —— 视频蒸馏 + 文案生成 + 人设档案 + 竖屏出片 + 对标分析 + 写稿线 桌面客户端",
   "main": "main.js",
   "author": "Dashu",

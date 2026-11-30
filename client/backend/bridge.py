@@ -63,6 +63,7 @@ def cmd_check_env(_a):
     info["scripts_ok"] = bool(s)
     info["skills_root"] = str(find_skill_root() or "")
     info["core_scripts"] = str(s or "")
+    info["ok"] = bool(info["python_ok"] and info["ffmpeg_ok"] and info["pillow_ok"] and info["scripts_ok"])
     out(info)
 
 

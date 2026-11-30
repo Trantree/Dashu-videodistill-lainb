@@ -9,14 +9,14 @@
 不想装 Python、敲命令？用 **大树析研士-视频分析** 桌面客户端——六个功能页：**视频蒸馏 / 文案生成 / 人设档案 / 竖屏出片 / 对标分析 / 写稿线**，双击即用。
 
 ```powershell
-# 绿色版：解压即用（下载地址见 Releases 页的 v0.2.1）
-client\release\大树析研士-视频分析_绿色版_x64.zip
+# 绿色版：解压即用（下载地址见 Releases 页的 v0.2.2）
+Dashu-Xiyanshi-Portable-v0.2.2-win-x64.zip
 
 # 从源码构建
 cd client && npm install && npm start
 ```
 
-当前客户端版本 **v0.2.1**（六页；修复打包版后端脚本路径）。安装包/绿色版从仓库 Releases 下载：
+当前客户端版本 **v0.2.2**（六页；修复打包版后端脚本路径与首页环境状态误报）。安装包/绿色版从仓库 Releases 下载：
 **https://github.com/Trantree/Dashu-videodistill-lainb/releases/latest**
 
 详见 [client/README.md](client/README.md)。
