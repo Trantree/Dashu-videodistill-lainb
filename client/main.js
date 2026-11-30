@@ -3,10 +3,10 @@ const path = require('path');
 const { spawn } = require('child_process');
 const fs = require('fs');
 
-// 打包后：resources/app.asar 内是 client/，附加资源在 process.resourcesPath/client_resources
-// 开发态：__dirname = client/
-const BACKEND_DIR = path.join(__dirname, 'backend');
+// 打包后：renderer/preload 在 app.asar 内；backend 必须按 unpacked 的真实落点取，
+// 否则 Python 无法从 asar 虚拟路径读取脚本。开发态 __dirname 即 client/。
 const IS_PACKAGED = app.isPackaged;
+const BACKEND_DIR = IS_PACKAGED ? path.join(process.resourcesPath, 'app.asar.unpacked', 'backend') : path.join(__dirname, 'backend');
 const RESOURCES_DIR = IS_PACKAGED ? path.join(process.resourcesPath, 'client_resources') : path.join(__dirname, 'client_resources');
 
 function pythonExe() {
