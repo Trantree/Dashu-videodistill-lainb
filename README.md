@@ -4,6 +4,23 @@
 
 > **安装**：把 [INSTALL.md](INSTALL.md) 里的「安装 Prompt」整段复制给 AI Agent，自动装好并自检；也可按其中的手工步骤安装。
 
+## 🖥️ 桌面客户端（可选，推荐给非技术同学）
+
+不想装 Python、敲命令？用 **大树析研士-视频分析** 桌面客户端——四个功能页：**视频蒸馏 / 文案生成 / 人设档案 / 竖屏出片**，双击即用。
+
+```powershell
+# 绿色版：解压即用
+client\release\大树析研士-视频分析_绿色版_x64.zip
+
+# 从源码构建
+cd client && npm install && npm start
+```
+
+详见 [client/README.md](client/README.md)。
+
+> 运行依赖：Python 3.10+（含 Pillow）与 ffmpeg。客户端首页「环境自检」可一键查。
+> Windows 上若 Electron 在中文路径下不稳定，把目录整体复制到纯英文路径（如 `C:\dashu-client\`）再运行。
+
 ## 能做什么
 
 | 能力 | 入口脚本 | 说明 |
