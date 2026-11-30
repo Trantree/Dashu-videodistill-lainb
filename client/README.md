@@ -2,6 +2,10 @@
 
 把「大树视频分析研使」的核心能力做成可安装的桌面客户端：**视频蒸馏 / 文案生成 / 人设档案 / 竖屏出片 / 对标分析 / 写稿线** 六页。
 
+当前版本 **v0.2.0**。**不想装源码，直接下绿色版**：
+https://github.com/Trantree/Dashu-videodistill-lainb/releases/latest
+（文件名 `大树析研士-视频分析_绿色版_x64.zip`，解压后双击 `大树析研士-视频分析.exe`）
+
 ## 1. 一键启动（开发态）
 
 ```powershell
@@ -22,6 +26,9 @@ npm run dist:portable
 
 产物：`client\release\大树析研士-视频分析_绿色版_x64.zip`（含 `大树析研士-视频分析.exe` 与全部运行库）。
 解压即用，无需安装。
+
+> 本机实测：`electron-builder` 的 NSIS 阶段会因 `7za.exe` 报 `3221225794 (0xC0000142)` 失败，
+> `dist:portable` 已内置回退——直接用 `release\win-unpacked\` 打绿色版 zip，退出码仍为 0。
 
 > 首次打包若 `rcedit-x64.exe` 报 `0xc0000142`，说明本机对部分原生二进制有执行限制；
 > 直接使用 `client\release\win-unpacked\` 目录压 zip 即可（`npm run dist:portable` 已内置该回退路径）。
