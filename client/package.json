@@ -32,6 +32,7 @@
       { "from": "client_resources", "to": "client_resources" }
     ],
     "win": {
+      "icon": "build/icon.ico",
       "signAndEditExecutable": false,
       "target": [
         { "target": "nsis", "arch": ["x64"] }
