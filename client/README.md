@@ -1,6 +1,6 @@
 # 大树析研士 · 视频分析（Electron 客户端）
 
-把「大树视频分析研使」的核心能力做成可安装的桌面客户端：**视频蒸馏 / 文案生成 / 人设档案 / 竖屏出片** 四页。
+把「大树视频分析研使」的核心能力做成可安装的桌面客户端：**视频蒸馏 / 文案生成 / 人设档案 / 竖屏出片 / 对标分析 / 写稿线** 六页。
 
 ## 1. 一键启动（开发态）
 
@@ -44,6 +44,10 @@ npm run dist:portable
 2. **文案生成**：口播稿 / 朋友圈 / 标题，三种模式，可指定人设与时长、条数，输出带禁用词自检结果。
 3. **人设档案**：读取随包 `client_resources\ip\` 下的两份账号与人设档案。
 4. **竖屏出片**：标题 + 正文 → 1080×1920 竖版卡片视频（ffmpeg 合成，可选配乐）。
+5. **对标分析**：选本机导出的 json / csv / md / txt → 解析对标卡 → 按「定位匹配 0.4 × 数据信号 0.3 × 可改编性 0.3」打分排序，给每条改编角度；选一张卡可一键带入写稿线。
+6. **写稿线**：主题 + 体裁骨架（口播 / 朋友圈 / 公众号 / 选题卡）+ 人设 → 输出「结构化骨架 + 草稿 + 禁用词命中 + 钩子强度」；可导出 txt 或直接送出片。
+
+> 第 5、6 页同样纯本地：不联网、不登录、不携带真实账号数据。对标文件由使用者自行导出并选择。
 
 ## 5. 目录结构
 
@@ -51,13 +55,15 @@ npm run dist:portable
 client/
   main.js            主进程 + IPC 桥
   preload.js         contextBridge 白名单
-  renderer/          四页界面（index.html / style.css / app.js）
+  renderer/          六页界面（index.html / style.css / app.js）
   backend/
     bridge.py        视频蒸馏桥
     copy_engine.py   文案生成
     ip_profiles.py   人设档案读取
     render_engine.py 竖屏出片（ffmpeg + Pillow）
-  client_resources/  随包资源（已脱敏）：ip/ + skills/
+    radar_bridge.py  对标分析（第5页，本地文件解析 + 三维打分）
+    writing_engine.py 写稿线（第6页，骨架 + 草稿 + 禁用词自检）
+  client_resources/  随包资源（已脱敏）：ip/ + skills/ + radar/
   scripts/prepare_client_res.py  资源脱敏生成脚本
 ```
 

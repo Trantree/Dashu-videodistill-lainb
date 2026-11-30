@@ -12,7 +12,7 @@
     <span class="logo">析</span>
     <div>
       <h1>大树析研士 · 视频分析</h1>
-      <p class="sub">视频蒸馏 · 文案生成 · 竖屏出片</p>
+      <p class="sub">视频蒸馏 · 文案生成 · 人设档案 · 竖屏出片 · 对标分析 · 写稿线</p>
     </div>
   </div>
   <div class="env" id="envBox"><span class="dot" id="envDot"></span><span id="envText">检测环境中…</span></div>
@@ -23,6 +23,8 @@
   <button class="tab" data-tab="copy">文案生成</button>
   <button class="tab" data-tab="ip">人设档案</button>
   <button class="tab" data-tab="render">竖屏出片</button>
+  <button class="tab" data-tab="radar">对标分析</button>
+  <button class="tab" data-tab="writing">写稿线</button>
 </nav>
 
 <main>
@@ -130,6 +132,69 @@
         <div class="row">
           <button class="btn" id="rOpen">打开输出目录</button>
           <button class="btn" id="rOpenMp4">播放视频</button>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- 对标分析 -->
+  <section class="panel" id="tab-radar">
+    <div class="grid">
+      <div class="card">
+        <h2>对标数据来源</h2>
+        <p class="hint">纯本地读取：仅使用本机已导出的对标文件，不联网、不登录、不上传。</p>
+        <label>对标文件（json / csv / md / txt）</label>
+        <div class="row"><input id="xFile" readonly placeholder="未选择" /><button class="btn" id="xPick">选择文件</button></div>
+        <label>目标定位（关键词，空格或逗号分隔）</label>
+        <input id="xPos" placeholder="例如：升学规划 顺序 高一 家长" />
+        <label>最多分析条数</label>
+        <input id="xLimit" type="number" value="20" min="1" max="200" />
+        <div class="row2">
+          <button class="btn" id="xTpl">看对标卡模板</button>
+          <button class="btn primary" id="xRun">开始分析</button>
+        </div>
+        <div class="hint" id="xNote">三维打分：定位匹配 0.4 · 数据信号 0.3 · 可改编性 0.3</div>
+      </div>
+      <div class="card">
+        <h2>对标卡（按总分降序）</h2>
+        <div id="xOut" class="out">（尚未分析）</div>
+        <div class="row">
+          <button class="btn" id="xSend">把选中卡送入写稿线</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 写稿线 -->
+  <section class="panel" id="tab-writing">
+    <div class="grid">
+      <div class="card">
+        <h2>写稿参数</h2>
+        <label>主题</label>
+        <input id="wTopic" placeholder="例如：高一选科怎么定" />
+        <label>体裁骨架</label>
+        <select id="wKind">
+          <option value="oral" selected>口播稿（钩子→差异→行动）</option>
+          <option value="moments">朋友圈（事实→判断→留白）</option>
+          <option value="article">公众号小文（结论→三条→复盘）</option>
+          <option value="topiccard">选题卡（事件锚+四段）</option>
+        </select>
+        <label>人设</label>
+        <select id="wProfile">
+          <option value="dashulaoshi">大树老师（专业克制）</option>
+          <option value="yunlaoshi">云老师（亲和陪伴）</option>
+        </select>
+        <label>对标来源（可选，一般由第5页自动带入）</label>
+        <input id="wSource" readonly placeholder="未带入" />
+        <label>边界说明（可选，写进骨架末尾）</label>
+        <input id="wBoundary" placeholder="例如：不承诺录取结果，只讲方法" />
+        <button class="btn primary big" id="wRun">生成骨架与草稿</button>
+      </div>
+      <div class="card">
+        <h2>骨架与草稿</h2>
+        <div id="wOut" class="out">（尚未生成）</div>
+        <div class="row">
+          <button class="btn" id="wSave">导出为 txt</button>
+          <button class="btn" id="wToRender">送出片</button>
         </div>
       </div>
     </div>

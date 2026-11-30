@@ -2,13 +2,16 @@
   "name": "dashu-xiyanshi-client",
   "productName": "大树析研士-视频分析",
   "version": "0.1.0",
-  "description": "大树析研士·视频分析 —— 视频蒸馏 + 文案生成 + 竖屏出片 桌面客户端",
+  "description": "大树析研士·视频分析 —— 视频蒸馏 + 文案生成 + 人设档案 + 竖屏出片 + 对标分析 + 写稿线 桌面客户端",
   "main": "main.js",
   "author": "Dashu",
   "license": "MIT",
   "private": true,
   "scripts": {
     "start": "electron .",
+    "res": "python scripts/prepare_client_res.py",
+    "res:check": "python scripts/prepare_client_res.py --check",
+    "smoke": "python scripts/smoke_ipc.py",
     "dist": "electron-builder --win --x64 --publish never",
     "dist:portable": "electron-builder --win --x64 --publish never || powershell -ExecutionPolicy Bypass -File scripts/make_portable.ps1"
   },

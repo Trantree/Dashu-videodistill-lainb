@@ -163,3 +163,154 @@ $('rRun').addEventListener('click', async () => {
 });
 $('rOpen').addEventListener('click', () => { if ($('rOut').value) window.dashu.openPath($('rOut').value); });
 $('rOpenMp4').addEventListener('click', () => { const p = $('rOpenMp4').dataset.path; if (p) window.dashu.openPath(p); });
+
+// ---------- 对标分析（第5页） ----------
+let lastRadar = null;
+let radarSel = -1;
+
+function bar(v, max) {
+  const w = Math.max(2, Math.round((v / max) * 60));
+  return `<span style="width:${w}px"></span>`;
+}
+
+function renderRadar(r) {
+  lastRadar = r;
+  radarSel = -1;
+  const box = $('xOut');
+  box.innerHTML = '';
+  if (!r || !r.ok) {
+    box.textContent = '分析失败：' + (r && r.error ? r.error : '未知');
+    return;
+  }
+  (r.cards || []).forEach((c, i) => {
+    const d = document.createElement('div');
+    d.className = 'draft item';
+    d.dataset.idx = String(i);
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = `#${c.index} 总分 ${c.score.total} · 定位匹配 ${c.score.fit}/5 · 数据信号 ${c.score.signal}/5 · 可改编性 ${c.score.adapt}/5`;
+    const h = document.createElement('h3');
+    h.textContent = c.title;
+    const angle = document.createElement('div');
+    angle.textContent = '改编角度：' + c.angle;
+    const sub = document.createElement('div');
+    sub.className = 'sub';
+    sub.innerHTML = `<span class="badge">来源</span>${r.source.replace(/\\/g, '/').split('/').pop()}`;
+    const bars = document.createElement('div');
+    bars.className = 'bar';
+    bars.innerHTML = bar(c.score.fit, 5) + bar(c.score.signal, 5) + bar(c.score.adapt, 5);
+    d.appendChild(meta); d.appendChild(h); d.appendChild(bars); d.appendChild(angle); d.appendChild(sub);
+    d.addEventListener('click', () => {
+      box.querySelectorAll('.item').forEach((x) => x.classList.remove('sel'));
+      d.classList.add('sel');
+      radarSel = i;
+    });
+    box.appendChild(d);
+  });
+  if (!(r.cards || []).length) box.textContent = '（未解析出对标卡，请检查文件格式）';
+  setStatus(`对标分析完成：${r.count} 条 · ${r.positioning}`);
+}
+
+$('xPick').addEventListener('click', async () => {
+  const f = await window.dashu.openFile({ filters: [{ name: '对标数据', extensions: ['json', 'csv', 'md', 'txt'] }] });
+  if (f) $('xFile').value = f;
+});
+$('xRun').addEventListener('click', async () => {
+  const file = $('xFile').value;
+  if (!file) { setStatus('请先选择对标文件'); return; }
+  $('xOut').textContent = '分析中…';
+  setStatus('对标分析中');
+  const r = await window.dashu.radarAnalyze({
+    file, positioning: $('xPos').value.trim(),
+    limit: parseInt($('xLimit').value || '20', 10),
+  });
+  renderRadar(r);
+});
+$('xTpl').addEventListener('click', async () => {
+  const r = await window.dashu.radarTemplate({ topic: $('xPos').value.trim() });
+  if (!r || !r.ok) { setStatus('模板读取失败'); return; }
+  const box = $('xOut');
+  box.innerHTML = '<div class="draft"><h3>对标卡字段</h3>' +
+    r.card_fields.map((f) => '· ' + f).join('<br>') +
+    '<div class="meta" style="margin-top:8px">工作流</div>' +
+    r.workflow.map((f, i) => `${i + 1}. ${f}`).join('<br>') +
+    '<div class="meta" style="margin-top:8px">' + r.event_anchor + '</div></div>';
+  setStatus('已载入对标卡模板');
+});
+$('xSend').addEventListener('click', () => {
+  if (!lastRadar || radarSel < 0) { setStatus('请先在右侧点选一张对标卡'); return; }
+  const c = lastRadar.cards[radarSel];
+  $('wTopic').value = c.title.slice(0, 120);
+  $('wSource').value = lastRadar.source;
+  document.querySelector('.tab[data-tab="writing"]').click();
+  setStatus('已带入写稿线：' + c.title.slice(0, 40));
+});
+
+// ---------- 写稿线（第6页） ----------
+let lastWriting = null;
+$('wRun').addEventListener('click', async () => {
+  const topic = $('wTopic').value.trim();
+  if (!topic) { setStatus('请填写主题'); return; }
+  $('wOut').textContent = '生成中…';
+  setStatus('写稿生成中');
+  const r = await window.dashu.writingGenerate({
+    topic, kind: $('wKind').value, profile: $('wProfile').value,
+    source: $('wSource').value || '', boundary: $('wBoundary').value.trim(),
+  });
+  if (!r || !r.ok) {
+    $('wOut').textContent = '生成失败：' + (r && r.error ? r.error : '未知');
+    setStatus('写稿生成失败');
+    return;
+  }
+  lastWriting = r;
+  const hs = r.hook_strength || {};
+  const box = $('wOut');
+  box.innerHTML = '';
+  const d = document.createElement('div');
+  d.className = 'draft';
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  meta.textContent = `${r.kind_name} · ${r.profile}（${r.tone}）· 钩子强度：反常识 ${hs['反常识'] || 0} / 提问 ${hs['提问'] || 0} / 数字锚 ${hs['数字锚'] || 0}`;
+  const h = document.createElement('h3');
+  h.textContent = r.topic;
+  d.appendChild(meta); d.appendChild(h);
+  const sk = document.createElement('div');
+  sk.innerHTML = '<div class="badge">骨架</div>' + r.skeleton.map((s) => '· ' + s).join('<br>');
+  const dr = document.createElement('div');
+  dr.style.marginTop = '12px';
+  dr.innerHTML = '<div class="badge">草稿</div>';
+  const pre = document.createElement('div');
+  pre.style.whiteSpace = 'pre-wrap';
+  pre.textContent = r.draft;
+  dr.appendChild(pre);
+  d.appendChild(sk); d.appendChild(dr);
+  if ((r.forbidden_hits || []).length) {
+    const w = document.createElement('div');
+    w.className = 'warn';
+    w.textContent = '命中禁用词：' + r.forbidden_hits.join('、');
+    d.appendChild(w);
+  }
+  const disc = document.createElement('div');
+  disc.className = 'meta';
+  disc.style.marginTop = '8px';
+  disc.textContent = r.disclaimer;
+  d.appendChild(disc);
+  box.appendChild(d);
+  setStatus('写稿生成完成');
+});
+$('wSave').addEventListener('click', async () => {
+  if (!lastWriting) { setStatus('尚无草稿可导出'); return; }
+  const p = await window.dashu.saveFile({ defaultPath: '草稿.txt' });
+  if (!p) return;
+  const text = `主题：${lastWriting.topic}\n体裁：${lastWriting.kind_name}\n人设：${lastWriting.profile}\n\n[骨架]\n` +
+    lastWriting.skeleton.map((s) => '· ' + s).join('\n') + `\n\n[草稿]\n${lastWriting.draft}\n\n${lastWriting.disclaimer}\n`;
+  const r = await window.dashu.writeText({ path: p, text });
+  setStatus(r.ok ? `已导出 ${r.bytes} 字节 → ${p}` : '导出失败：' + r.error);
+});
+$('wToRender').addEventListener('click', () => {
+  if (!lastWriting) { setStatus('尚无草稿可出片'); return; }
+  $('rTitle').value = lastWriting.topic;
+  $('rBody').value = lastWriting.draft;
+  document.querySelector('.tab[data-tab="render"]').click();
+  setStatus('已把草稿送入出片面板');
+});

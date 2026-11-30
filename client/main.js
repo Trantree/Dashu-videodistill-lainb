@@ -59,6 +59,12 @@ function createWindow() {
       lines.push('COPY ' + JSON.stringify(c).slice(0, 600));
       const i = await runBridge(['list'], { script: 'ip_profiles.py' });
       lines.push('IP ' + JSON.stringify(i).slice(0, 600));
+      const rd = await runBridge(['analyze', '--file', path.join(RESOURCES_DIR, 'radar', 'sample_benchmarks.md'),
+        '--positioning', '选科 高一 顺序', '--limit', '20'], { script: 'radar_bridge.py' });
+      lines.push('RADAR ' + JSON.stringify(rd).slice(0, 600));
+      const wg = await runBridge(['--topic', '冒烟测试', '--profile', 'dashulaoshi', '--kind', 'oral',
+        '--boundary', '不承诺结果'], { script: 'writing_engine.py' });
+      lines.push('WRITING ' + JSON.stringify(wg).slice(0, 600));
       lines.push('SMOKE_DONE');
       fs2.writeFileSync(logFile, lines.join('\n'), 'utf8');
       app.quit();
@@ -92,6 +98,19 @@ ipcMain.handle('render:make', (_e, p) => runBridge([
   '--seconds', String(p.seconds || 6), '--fps', String(p.fps || 24),
   ...(p.audio ? ['--audio', p.audio] : []),
 ], { script: 'render_engine.py' }));
+
+ipcMain.handle('radar:analyze', (_e, p) => runBridge([
+  'analyze', '--file', p.file || '', '--positioning', p.positioning || '',
+  '--limit', String(p.limit || 20),
+], { script: 'radar_bridge.py' }));
+ipcMain.handle('radar:template', (_e, p) => runBridge([
+  'template', '--topic', (p && p.topic) || '',
+], { script: 'radar_bridge.py' }));
+ipcMain.handle('writing:gen', (_e, p) => runBridge([
+  '--topic', p.topic || '', '--profile', p.profile || 'dashulaoshi',
+  '--kind', p.kind || 'oral', '--source', p.source || '',
+  '--boundary', p.boundary || '',
+], { script: 'writing_engine.py' }));
 
 ipcMain.handle('dialog:openFile', async (_e, opts) => {
   const r = await dialog.showOpenDialog({ properties: ['openFile'], filters: opts.filters });
