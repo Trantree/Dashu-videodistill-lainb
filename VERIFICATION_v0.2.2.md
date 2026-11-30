@@ -22,6 +22,15 @@
 - SHA256：`0325c68e7a6327b35cae010a0f01ebd9b2643fb06e524f19240f33475d3a9f1a`
 - 下载：https://github.com/Trantree/Dashu-videodistill-lainb/releases/download/v0.2.2/Dashu-Xiyanshi-Portable-v0.2.2-win-x64.zip
 
+## 问题与坑
+
+1. 打包态 `backend/*.py` 必须从 `app.asar.unpacked/backend` 读取并在 `build.asarUnpack` 声明；否则 Electron 打包后 Python 子进程无法读取 asar 虚拟路径内脚本，报 `can't open file ...\app.asar\backend\bridge.py`。
+2. `check_env` 只输出 `rc=0` 但缺 `ok` 字段时，渲染层 `if (!r || !r.ok)` 会把环境正常误判为 `后端不可用：未知`；判据改为 `ok === true || rc === 0`，且后端输出补 `ok`。
+
+## 复用触发条件
+
+下次涉及 Electron 打包 + Python 子进程桥 + 首页环境自检渲染 + CDP 真实 GUI 取证时，按本报告的命令与截图流程复刻。
+
 ## 八张截图
 
 - [视频蒸馏](file:///S:/QYDworkspace/7-视频侧/交付预览/dashu-gui-distill.png)：43,788 B
